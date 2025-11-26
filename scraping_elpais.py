@@ -1,10 +1,10 @@
 import requests
 from bs4 import BeautifulSoup
 
-# URL del sitio que quieres scrapear
+# URL del sitio a scrapear
 URL = 'https://elpais.com/'
 
-# Es una buena práctica simular un navegador (User-Agent) para evitar ser bloqueado
+# Recomendable simular un navegador (User-Agent) para evitar ser bloqueado
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
 }
@@ -23,12 +23,11 @@ except requests.exceptions.RequestException as e:
 soup = BeautifulSoup(response.text, 'html.parser')
 
 # 3. Encontrar y extraer los titulares.
-# --- ¡La parte crucial! ---
 # Basado en la inspección común de sitios de noticias, buscamos etiquetas de título (h2, h3)
 # que probablemente estén dentro de la estructura de un artículo (que podría ser un div o section).
 # ESTE SELECTOR DEBE VERIFICARSE MANUALMENTE
 # Ejemplo de selectores comunes para titulares: 'h1 a', 'h2 a', 'h3 a'
-titulares_html = soup.find_all(['h2', 'h3'])
+titulares_html = soup.find_all(['h1', 'h2', 'h3'])
 
 titulares_encontrados = []
 for titular_tag in titulares_html:
